@@ -1,0 +1,40 @@
+{
+  "name": "vant",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "node --import tsx --test src/core.test.ts",
+    "tauri": "tauri",
+    "portable": "vite build --mode portable && node portable.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "diff": "^10.0.1",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^0.550.0",
+    "motion": "^12.43.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

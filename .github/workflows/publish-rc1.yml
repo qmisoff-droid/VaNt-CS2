@@ -1,0 +1,27 @@
+name: Publish VANT RC1
+on:
+  push:
+    branches: [main]
+    paths: ['downloads/SHA256SUMS.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'qmisoff-droid/VaNt-CS2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: downloads
+        run: |
+          set -eu
+          sha256sum --strict -c SHA256SUMS.txt
+          gh release create v1.0.0-rc.1 VANT-1.0.0-RC1-* SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "VANT 1.0.0-RC1 · Windows 11 x64" --notes-file ../RELEASE.md

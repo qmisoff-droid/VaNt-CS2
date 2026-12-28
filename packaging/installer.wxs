@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+<Product Id="*" Name="VANT 1.0.0-RC1" Language="1033" Version="1.0.0" Manufacturer="VANT" UpgradeCode="1BA36F6A-6B28-49F2-81D0-9FAEA3F61518">
+<Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"/>
+<MajorUpgrade DowngradeErrorMessage="A newer VANT is installed."/>
+<Media Id="1" Cabinet="vant.cab" EmbedCab="yes"/>
+<Property Id="WVLM"><RegistrySearch Id="WebLM" Root="HKLM" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="no"/></Property>
+<Property Id="WVCU"><RegistrySearch Id="WebCU" Root="HKCU" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Name="pv" Type="raw" Win64="no"/></Property>
+<Condition Message="WebView2 Runtime and Windows x64 required">Installed OR (VersionNT64 AND (WVLM OR WVCU))</Condition>
+<Directory Id="TARGETDIR" Name="SourceDir">
+<Directory Id="DesktopFolder" Name="Desktop"/>
+<Directory Id="ProgramMenuFolder" Name="Programs"/>
+<Directory Id="LocalAppDataFolder"><Directory Id="INSTALLDIR" Name="VANT-MSI">
+<Component Id="Application" Guid="66D5737C-AF4B-4982-80C8-D4DA7E83B883" Win64="yes">
+<File Id="Exe" Source="VANT.exe"/>
+<File Id="Loader" Source="WebView2Loader.dll"/>
+<File Id="Notice" Source="NOTICE.txt"/>
+<Shortcut Id="Menu" Directory="ProgramMenuFolder" Name="VANT" Target="[INSTALLDIR]VANT.exe" WorkingDirectory="INSTALLDIR"/>
+<Shortcut Id="Desktop" Directory="DesktopFolder" Name="VANT" Target="[INSTALLDIR]VANT.exe" WorkingDirectory="INSTALLDIR"/>
+<RegistryValue Root="HKCU" Key="Software\VANT\Installer" Name="Version" Value="1.0.0-RC1" Type="string" KeyPath="yes"/>
+</Component></Directory></Directory></Directory>
+<Feature Id="Vant" Title="VANT" Level="1"><ComponentRef Id="Application"/></Feature>
+</Product></Wix>

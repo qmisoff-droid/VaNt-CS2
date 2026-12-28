@@ -424,3 +424,14 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# VANT desktop
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+.codex
+portable
+engine/target
+out
+export-test.png

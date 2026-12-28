@@ -1,0 +1,34 @@
+VANT.exe:                     PE32+ executable for MS Windows 5.02 (GUI), x86-64 (stripped to external PDB), 10 sections
+VANT-1.0.0-RC1-Setup-x64.exe: PE32+ executable for MS Windows 5.01 (GUI), x86-64 (stripped to external PDB), 9 sections
+VANT-1.0.0-RC1-x64.msi:       Composite Document File V2 Document, Little Endian, Os: Windows, Version 5.0, MSI Installer, Code page: 1252, Title: Installation Database, Subject: VANT 1.0.0-RC1, Author: VANT, Keywords: Installer, Comments: This installer database contains the logic and data required to install VANT 1.0.0-RC1., Template: x64;1033, Revision Number: {3553B7DD-7A71-4062-8DA7-9E12B68319F9}, Create Time/Date: Mon Dec 28 22:13:11 2026, Last Saved Time/Date: Mon Dec 28 22:13:11 2026, Number of Pages: 500, Number of Words: 10, Name of Creating Application: msitools 0.106, Security: 2
+advapi32.dll
+api-ms-win-core-synch-l1-2-0.dll
+api-ms-win-core-winrt-error-l1-1-0.dll
+bcryptprimitives.dll
+combase.dll
+comctl32.dll
+dwmapi.dll
+gdi32.dll
+imm32.dll
+kernel32.dll
+msimg32.dll
+msvcrt.dll
+ntdll.dll
+ole32.dll
+oleaut32.dll
+propsys.dll
+rpcrt4.dll
+shell32.dll
+shlwapi.dll
+user32.dll
+userenv.dll
+WebView2Loader.dll
+ws2_32.dll
+setup verified
+msi verified
+zip verified
+Condition	Description
+s255	l255
+LaunchCondition	Condition
+NOT WIX_DOWNGRADE_DETECTED	A newer VANT is installed.
+Installed OR (VersionNT64 AND (WVLM OR WVCU))	WebView2 Runtime and Windows x64 required
